@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tikurin.dev｜tikurin（tikurin43016）</title>
+<meta name="description" content="tikurin（tikurin43016）の個人サイト。小山駅東口と小山高専を結ぶおーバスの時刻表サイト「NITOCバスナビ」を開発・公開しています。プロジェクトの紹介と、GitHub・X・Instagramへのリンクをまとめています。">
+<link rel="canonical" href="https://tikurin.dev/">
+<meta name="theme-color" content="#300a24" id="meta-theme-color">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tikurin.dev">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="tikurin.dev｜tikurin（tikurin43016）">
+<meta property="og:description" content="tikurin（tikurin43016）の個人サイト。小山駅東口と小山高専を結ぶおーバスの時刻表サイト「NITOCバスナビ」を開発・公開しています。">
+<meta property="og:url" content="https://tikurin.dev/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23300a24'/%3E%3Ctext x='3' y='22' font-size='18' font-family='monospace' font-weight='bold' fill='%238ae234'%3E%3E_%3C/text%3E%3C/svg%3E">
+<script>
+/* テーマの初期値を最初の描画前に決める（保存値 → OSの設定 → ダーク） */
+(function(){var t=null;try{t=localStorage.getItem('tikurin-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#220a1c;
+  --surface:#300a24;
+  --surface-2:#3d1230;
+  --border:#5e2750;
+  --border-strong:#9c5c8e;
+  --text:#eeeeec;
+  --muted:#c0b2bc;
+  --green:#8ae234;
+  --blue:#729fcf;
+  --orange:#fcaf3e;
+  --red:#ff8a5c;
+  --link:#fcaf3e;
+  --focus:#8ae234;
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace;
+  --font-sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,sans-serif;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f1f4;
+  --surface:#ffffff;
+  --surface-2:#f3e9ef;
+  --border:#dcc9d6;
+  --border-strong:#a06f92;
+  --text:#2c001e;
+  --muted:#6d5a66;
+  --green:#3f7a06;
+  --blue:#2f5496;
+  --orange:#8a4a00;
+  --red:#b3261e;
+  --link:#8a4a00;
+  --focus:#3f7a06;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:1rem;
+  line-height:1.8;
+  -webkit-text-size-adjust:100%;
+}
+::selection{background:var(--green);color:var(--bg)}
+.wrap{width:min(46rem,100% - 2.5rem);margin-inline:auto}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:10;
+  padding:.6rem 1rem;background:var(--surface);color:var(--text);
+  border:1px solid var(--border-strong);border-radius:0 0 6px 0;
+}
+.skip:focus{left:0}
+
+/* ヘッダー */
+.site-header{border-bottom:1px solid var(--border);background:var(--bg)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;padding-block:.9rem}
+.brand{
+  margin-right:auto;font-family:var(--font-mono);font-weight:700;font-size:1.05rem;
+  color:var(--text);text-decoration:none;white-space:nowrap;
+}
+.brand .ps1{color:var(--green)}
+.brand:hover{text-decoration:underline}
+.site-nav{display:flex;flex-wrap:wrap;gap:.25rem .5rem}
+.site-nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:.35rem .7rem;
+  border:1px solid transparent;border-radius:6px;
+  color:var(--muted);font-size:.92rem;font-weight:600;text-decoration:none;
+}
+.site-nav a:hover{color:var(--text);border-color:var(--border-strong);background:var(--surface)}
+.theme-toggle{
+  display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;
+  border:1px solid var(--border-strong);border-radius:6px;
+  background:var(--surface);color:var(--text);
+  font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.theme-toggle:hover{background:var(--surface-2)}
+
+/* セクション共通 */
+main{display:block}
+section{padding-block:2.75rem;scroll-margin-top:1rem}
+section + section{border-top:1px solid var(--border)}
+.kicker{
+  margin:0 0 .35rem;font-family:var(--font-mono);font-size:.82rem;
+  color:var(--muted);overflow-wrap:anywhere;
+}
+.kicker .ps1{color:var(--green);font-weight:700}
+h2{margin:0 0 1rem;font-size:1.45rem;line-height:1.4;letter-spacing:.01em}
+h3{margin:0 0 .35rem;font-size:1.2rem;line-height:1.5}
+p{margin:0 0 1rem}
+.lead{font-size:1.05rem}
+
+/* ターミナル風の枠 */
+.term{
+  border:1px solid var(--border-strong);border-radius:10px;overflow:hidden;
+  background:var(--surface);
+}
+.term-bar{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.55rem .8rem;border-bottom:1px solid var(--border);
+  background:var(--surface-2);
+  font-family:var(--font-mono);font-size:.78rem;color:var(--muted);
+}
+.term-bar .dots{display:inline-flex;gap:6px;margin-right:.25rem}
+.term-bar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-bar .dots i:nth-child(1){background:#e95420}
+.term-bar .dots i:nth-child(2){background:#fcaf3e}
+.term-bar .dots i:nth-child(3){background:#8ae234}
+.term-bar .title{overflow-wrap:anywhere}
+.term-body{padding:1.25rem 1.25rem 1.4rem}
+
+/* ヒーロー */
+.motd{
+  margin:0 0 1.1rem;font-family:var(--font-mono);font-size:.82rem;
+  line-height:1.7;color:var(--muted);
+}
+.cmd{
+  margin:0 0 .9rem;font-family:var(--font-mono);font-size:.92rem;
+  line-height:1.7;overflow-wrap:anywhere;
+}
+.ps1{color:var(--green);font-weight:700}
+.ps1p{color:var(--blue);font-weight:700}
+h1{
+  margin:.1rem 0 .1rem;font-family:var(--font-mono);
+  font-size:clamp(2.1rem,7vw,2.9rem);line-height:1.2;letter-spacing:-.01em;
+}
+.handle{
+  margin:0 0 1rem;font-family:var(--font-mono);font-size:.95rem;color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.cursor{
+  display:inline-block;width:.6em;height:1.05em;vertical-align:text-bottom;
+  background:var(--text);animation:blink 1.1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.quick-links{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1.2rem 0 1.1rem;padding:0}
+
+/* ボタン */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+  min-height:44px;padding:.5rem 1rem;
+  border:1px solid var(--border-strong);border-radius:6px;
+  background:var(--surface-2);color:var(--text);
+  font:inherit;font-size:.92rem;font-weight:700;text-decoration:none;cursor:pointer;
+}
+.btn:hover{border-color:var(--link);background:var(--surface)}
+.btn .arrow{color:var(--link)}
+.btn--primary{background:var(--green);border-color:var(--green);color:var(--bg)}
+.btn--primary:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn--primary .arrow{color:var(--bg)}
+
+/* ターミナル（操作部分） */
+.term-out{
+  display:flex;flex-direction:column;gap:.3rem;
+  max-height:17rem;overflow-y:auto;
+  font-family:var(--font-mono);font-size:.88rem;line-height:1.75;
+  padding-bottom:.25rem;
+}
+.out-line{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.out-dim{color:var(--muted)}
+.out-ok{color:var(--green)}
+.out-err{color:var(--red)}
+.out-cmd{color:var(--text)}
+.out-line a{color:var(--link)}
+.term-form{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.input-shell{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
+  padding:.3rem .55rem;border:1px solid var(--border-strong);border-radius:6px;
+  background:var(--bg);
+}
+.input-shell:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.input-shell label{
+  font-family:var(--font-mono);font-size:.88rem;font-weight:700;color:var(--green);
+  white-space:nowrap;
+}
+.input-shell .ps1-short{display:none}
+.input-shell input{
+  flex:1 1 7rem;min-width:0;padding:.45rem 0;border:0;background:transparent;
+  color:var(--text);font-family:var(--font-mono);font-size:1rem;line-height:1.5;
+}
+.input-shell input:focus{outline:none}
+.input-shell input::placeholder{color:var(--muted)}
+.input-shell .btn{min-height:38px;padding:.3rem .8rem;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.chip{
+  min-height:44px;padding:.35rem .8rem;
+  border:1px solid var(--border-strong);border-radius:999px;
+  background:transparent;color:var(--muted);
+  font-family:var(--font-mono);font-size:.85rem;cursor:pointer;
+}
+.chip:hover{border-color:var(--link);color:var(--text);background:var(--surface-2)}
+.hint{margin:.9rem 0 0;font-size:.85rem;color:var(--muted)}
+
+/* プロジェクト */
+.project-url{
+  margin:0 0 1rem;font-family:var(--font-mono);font-size:.88rem;color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.facts{margin:0 0 1.4rem;border-bottom:1px solid var(--border)}
+.facts > div{
+  display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.15rem 1rem;
+  padding:.65rem 0;border-top:1px solid var(--border);
+}
+.facts dt{color:var(--muted);font-size:.88rem;font-weight:700;line-height:1.7}
+.facts dd{margin:0;font-size:.95rem;line-height:1.75;overflow-wrap:anywhere}
+.facts code,.about code{
+  font-family:var(--font-mono);font-size:.88em;
+  padding:.1em .35em;border:1px solid var(--border);border-radius:4px;
+  background:var(--surface-2);
+}
+.project-links{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+
+/* リンク一覧 */
+.link-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.link-list a{
+  display:flex;align-items:center;gap:.9rem;
+  padding:.85rem 1rem;border:1px solid var(--border-strong);border-radius:8px;
+  background:var(--surface);color:var(--text);text-decoration:none;
+}
+.link-list a:hover{border-color:var(--link);background:var(--surface-2)}
+.link-list .service{font-weight:700;min-width:6.5rem}
+.link-list .handle{
+  margin:0;font-family:var(--font-mono);font-size:.88rem;color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.link-list .arrow{margin-left:auto;color:var(--link);font-weight:700}
+
+/* このサイトについて */
+.about p{max-width:42rem}
+.meta{
+  margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--border);
+  font-size:.88rem;color:var(--muted);overflow-wrap:anywhere;
+}
+
+/* フッター */
+.site-footer{border-top:1px solid var(--border);padding-block:1.6rem}
+.footer-inner{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;
+  font-size:.85rem;color:var(--muted);
+}
+.footer-inner p{margin:0}
+.footer-inner a{color:var(--muted)}
+.footer-inner a:hover{color:var(--text)}
+.footer-inner .to-top{margin-left:auto;font-family:var(--font-mono)}
+
+/* 狭い画面 */
+@media (max-width:34rem){
+  .wrap{width:calc(100% - 1.5rem)}
+  section{padding-block:2rem}
+  .term-body{padding:1rem 1rem 1.2rem}
+  .facts > div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .facts dt{padding-top:.15rem}
+  .input-shell .ps1-full{display:none}
+  .input-shell .ps1-short{display:inline}
+  .link-list .service{min-width:5rem}
+  .header-inner{gap:.5rem .75rem}
+  .site-nav a{padding:.35rem .55rem;font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="ps1" aria-hidden="true">~$ </span>tikurin.dev</a>
+    <nav class="site-nav" aria-label="サイト内ナビゲーション">
+      <a href="#projects">プロジェクト</a>
+      <a href="#links">リンク</a>
+      <a href="#about">このサイトについて</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="テーマを切り替える">ライトテーマに切替</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section aria-labelledby="hero-h">
+      <div class="term">
+        <div class="term-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="title">visitor@tikurin.dev: ~</span>
+        </div>
+        <div class="term-body">
+          <p class="motd">Welcome to tikurin.dev<br>Last login: <span id="last-login"></span></p>
+          <p class="cmd"><span class="ps1">visitor@tikurin.dev</span>:<span class="ps1p">~</span>$ whoami</p>
+          <h1 id="hero-h">tikurin</h1>
+          <p class="handle">@tikurin43016</p>
+          <p class="lead">小山駅東口と小山高専を結ぶおーバスの時刻表サイト「NITOCバスナビ」を開発・公開しています。このサイトでは、公開中のプロジェクトと各アカウントへのリンクをまとめています。</p>
+          <ul class="quick-links">
+            <li><a class="btn btn--primary" href="https://nitocbus.pages.dev/" rel="noopener">NITOCバスナビ<span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="btn" href="https://github.com/Tikurin43016" rel="me noopener">GitHub<span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="btn" href="https://x.com/tikurin43016" rel="me noopener">X<span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="btn" href="https://www.instagram.com/tikurin43016/" rel="me noopener">Instagram<span class="arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+          <p class="cmd"><span class="ps1">visitor@tikurin.dev</span>:<span class="ps1p">~</span>$ <span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="terminal" aria-labelledby="terminal-h">
+      <p class="kicker" aria-hidden="true"><span class="ps1">$</span> ./terminal</p>
+      <h2 id="terminal-h">コマンドを試す</h2>
+      <p>入力欄にコマンドを入力して Enter キーを押すか、下のボタンを押してください。「help」で使えるコマンドの一覧が表示されます。ターミナルの操作には JavaScript が必要です。</p>
+      <div class="term">
+        <div class="term-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="title">visitor@tikurin.dev: ~/terminal</span>
+        </div>
+        <div class="term-body">
+          <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="コマンドの出力"></div>
+          <form class="term-form" id="term-form">
+            <div class="input-shell">
+              <label for="term-input"><span class="ps1-full">visitor@tikurin.dev:~$</span><span class="ps1-short">~$</span></label>
+              <input id="term-input" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" aria-label="コマンド入力">
+              <button type="submit" class="btn">実行</button>
+            </div>
+          </form>
+          <div class="chips" role="group" aria-label="コマンドの例">
+            <button type="button" class="chip" data-cmd="help">help</button>
+            <button type="button" class="chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="chip" data-cmd="projects">projects</button>
+            <button type="button" class="chip" data-cmd="links">links</button>
+            <button type="button" class="chip" data-cmd="about">about</button>
+            <button type="button" class="chip" data-cmd="theme">theme</button>
+            <button type="button" class="chip" data-cmd="clear">clear</button>
+          </div>
+          <noscript><p class="hint">JavaScript が無効のため、このターミナルは動作しません。ページ上のリンクから各セクションをご覧ください。</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <p class="kicker" aria-hidden="true"><span class="ps1">$</span> ls projects/</p>
+      <h2 id="projects-h">プロジェクト</h2>
+      <article>
+        <h3><a href="https://nitocbus.pages.dev/" rel="noopener">NITOCバスナビ</a></h3>
+        <p class="project-url">https://nitocbus.pages.dev/</p>
+        <p>小山駅東口と小山高専（小山工業高等専門学校）をおーバスで結ぶ区間の時刻表サイトです。小山市が運行するバス「おーバス」について、行きと帰りの時刻をまとめて確認できます。非公式のサイトで、時刻の出典は小山市が公開している公式時刻表です。</p>
+        <dl class="facts">
+          <div><dt>対象区間</dt><dd>小山駅東口 ⇄ 小山高専正門</dd></div>
+          <div><dt>対象路線</dt><dd>高岳線・城東中久喜線・桑東部絹路線</dd></div>
+          <div><dt>時刻表</dt><dd>2026年10月1日改正に対応（行き52便・帰り51便）</dd></div>
+          <div><dt>主な機能</dt><dd>往復それぞれの時刻表ページとPDF版（A4・1枚）、発車標（現在時刻から次の5便を自動表示）、Galaxy Watchなど小画面向けの発車案内（次の3便）、PWA対応（ホーム画面への追加・オフライン表示）</dd></div>
+          <div><dt>作り</dt><dd>静的HTML・CSS・JavaScript。時刻データはJSONで管理し、Node.jsのスクリプトで時刻表のHTMLを生成しています。PDFはPythonのスクリプトとGitHub Actionsで自動生成。Cloudflare Pagesで公開しています。</dd></div>
+          <div><dt>ソースコード</dt><dd><a href="https://github.com/Tikurin43016/obus-timetable" rel="noopener">github.com/Tikurin43016/obus-timetable</a>（公開リポジトリ）</dd></div>
+        </dl>
+        <ul class="project-links">
+          <li><a class="btn btn--primary" href="https://nitocbus.pages.dev/" rel="noopener">サイトを開く<span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="btn" href="https://nitocbus.pages.dev/departure/" rel="noopener">発車標を開く<span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="btn" href="https://github.com/Tikurin43016/obus-timetable" rel="noopener">ソースコード<span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="links" aria-labelledby="links-h">
+      <p class="kicker" aria-hidden="true"><span class="ps1">$</span> ls links/</p>
+      <h2 id="links-h">リンク</h2>
+      <ul class="link-list">
+        <li>
+          <a href="https://github.com/Tikurin43016" rel="me noopener">
+            <span class="service">GitHub</span>
+            <span class="handle">@Tikurin43016</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/tikurin43016" rel="me noopener">
+            <span class="service">X</span>
+            <span class="handle">@tikurin43016</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/tikurin43016/" rel="me noopener">
+            <span class="service">Instagram</span>
+            <span class="handle">@tikurin43016</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <p class="kicker" aria-hidden="true"><span class="ps1">$</span> cat README</p>
+      <h2 id="about-h">このサイトについて</h2>
+      <div class="about">
+        <p>このサイトは、HTML・CSS・JavaScriptだけで作った静的サイトです。フレームワークやビルドの手順は使っておらず、フォントも端末にインストールされているものだけを使っています。</p>
+        <p>Cloudflare Workers の静的アセット機能で、<code>public/</code> ディレクトリのファイルを配信する構成です（<code>wrangler.jsonc</code>）。ソースコードは GitHub で公開しています。</p>
+        <p class="meta">最終更新：2026年12月21日<br>ソースコード：<a href="https://github.com/Tikurin43016/tikurin.dev" rel="noopener">github.com/Tikurin43016/tikurin.dev</a></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 tikurin</p>
+    <p class="to-top"><a href="#top">ページ先頭へ戻る</a></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tikurin",
+  "alternateName": "tikurin43016",
+  "url": "https://tikurin.dev/",
+  "sameAs": [
+    "https://github.com/Tikurin43016",
+    "https://x.com/tikurin43016",
+    "https://www.instagram.com/tikurin43016/"
+  ]
+}
+</script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- テーマ ---------- */
+  var root = document.documentElement;
+  var metaTheme = document.getElementById('meta-theme-color');
+  var toggleBtn = document.getElementById('theme-toggle');
+  var THEME_COLORS = { dark: '#300a24', light: '#f6f1f4' };
+
+  function currentTheme(){
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function applyTheme(theme, persist){
+    if(theme !== 'light' && theme !== 'dark') theme = 'dark';
+    root.setAttribute('data-theme', theme);
+    if(metaTheme) metaTheme.setAttribute('content', THEME_COLORS[theme]);
+    if(toggleBtn){
+      var next = theme === 'dark' ? 'ライト' : 'ダーク';
+      toggleBtn.textContent = next + 'テーマに切替';
+      toggleBtn.setAttribute('aria-label', 'テーマを切り替える（現在: ' + (theme === 'dark' ? 'ダーク' : 'ライト') + '）');
+    }
+    if(persist){ try{ localStorage.setItem('tikurin-theme', theme); }catch(e){} }
+  }
+  applyTheme(currentTheme(), false);
+  if(toggleBtn){
+    toggleBtn.addEventListener('click', function(){
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  /* ---------- Last login ---------- */
+  var ll = document.getElementById('last-login');
+  if(ll){
+    var d = new Date();
+    var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var p = function(n){ return String(n).padStart(2,'0'); };
+    ll.textContent = D[d.getDay()] + ' ' + M[d.getMonth()] + ' ' + d.getDate() + ' ' +
+      p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ' ' + d.getFullYear();
+  }
+
+  /* ---------- ターミナル ---------- */
+  var out = document.getElementById('term-out');
+  var form = document.getElementById('term-form');
+  var input = document.getElementById('term-input');
+  if(!out || !form || !input) return;
+
+  var PROMPT = 'visitor@tikurin.dev:~$';
+  var history = [];
+  var histIdx = -1;
+  var draft = '';
+
+  function el(tag, className, text){
+    var e = document.createElement(tag);
+    if(className) e.className = className;
+    if(text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function line(className, text){
+    var e = el('p', 'out-line' + (className ? ' ' + className : ''), text);
+    out.appendChild(e);
+    return e;
+  }
+  function linkLine(className, label, href, suffix){
+    var e = el('p', 'out-line' + (className ? ' ' + className : ''));
+    e.appendChild(document.createTextNode(label + ' '));
+    var a = el('a', null, href);
+    a.href = href;
+    a.rel = 'noopener';
+    e.appendChild(a);
+    if(suffix) e.appendChild(document.createTextNode(' ' + suffix));
+    out.appendChild(e);
+    return e;
+  }
+  function scrollOut(){ out.scrollTop = out.scrollHeight; }
+  function echoPrompt(cmdText){
+    var e = el('p', 'out-line out-cmd');
+    var ps = el('span', 'ps1', PROMPT);
+    e.appendChild(ps);
+    e.appendChild(document.createTextNode(' ' + cmdText));
+    out.appendChild(e);
+  }
+
+  var COMMANDS = {
+    help: function(){
+      line('out-ok', '使えるコマンド');
+      var rows = [
+        ['help', 'この一覧を表示します'],
+        ['whoami', 'このサイトの持ち主について表示します'],
+        ['projects', '公開中のプロジェクトを表示します'],
+        ['links', '各アカウントへのリンクを表示します'],
+        ['about', 'このサイトについて表示します'],
+        ['theme [light|dark]', 'テーマを切り替えます（引数なしでトグル）'],
+        ['date', '現在の日時を表示します'],
+        ['echo <文字列>', '文字列をそのまま表示します'],
+        ['clear', '出力を消去します']
+      ];
+      rows.forEach(function(r){
+        line(null, '  ' + r[0].padEnd(20, ' ') + r[1]);
+      });
+      line('out-dim', '※ 「ls projects」「ls links」「cat README」も使えます。');
+    },
+    whoami: function(){
+      line('out-ok', 'tikurin（@tikurin43016）');
+      line(null, '小山駅東口と小山高専を結ぶおーバスの時刻表サイト「NITOCバスナビ」を開発・公開しています。');
+    },
+    projects: function(){
+      linkLine('out-ok', 'NITOCバスナビ', 'https://nitocbus.pages.dev/');
+      line(null, '  小山駅東口 ⇄ 小山高専のバス時刻表（非公式・2026年10月1日改正対応）');
+      var e = el('p', 'out-line');
+      e.appendChild(document.createTextNode('  詳しくは '));
+      var a = el('a', null, 'プロジェクトのセクション');
+      a.href = '#projects';
+      e.appendChild(a);
+      e.appendChild(document.createTextNode(' へ'));
+      out.appendChild(e);
+      linkLine(null, 'tikurin.dev', 'https://tikurin.dev/', '（このサイト）');
+      linkLine('out-dim', '  ソースコード', 'https://github.com/Tikurin43016/tikurin.dev');
+    },
+    links: function(){
+      linkLine(null, 'GitHub    ', 'https://github.com/Tikurin43016');
+      linkLine(null, 'X         ', 'https://x.com/tikurin43016');
+      linkLine(null, 'Instagram ', 'https://www.instagram.com/tikurin43016/');
+    },
+    about: function(){
+      line(null, 'HTML・CSS・JavaScriptだけの静的サイトです。フレームワークやビルドの手順はありません。');
+      line(null, 'Cloudflare Workers の静的アセットで public/ を配信する構成です。');
+      var e = el('p', 'out-line');
+      e.appendChild(document.createTextNode('詳しくは '));
+      var a = el('a', null, '「このサイトについて」のセクション');
+      a.href = '#about';
+      e.appendChild(a);
+      e.appendChild(document.createTextNode(' をご覧ください。'));
+      out.appendChild(e);
+    },
+    theme: function(args){
+      var arg = (args[0] || '').toLowerCase();
+      var theme;
+      if(arg === 'light' || arg === 'dark'){
+        theme = arg;
+      }else if(arg === ''){
+        theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      }else{
+        line('out-err', 'bash: theme: 引数は light または dark を指定してください');
+        return;
+      }
+      applyTheme(theme, true);
+      line('out-ok', 'テーマを「' + (theme === 'dark' ? 'ダーク' : 'ライト') + '」に切り替えました。');
+    },
+    date: function(){
+      line(null, new Date().toLocaleString('ja-JP') + '（この端末の時計）');
+    },
+    echo: function(args, raw){
+      line(null, raw.replace(/^\S+\s*/, ''));
+    },
+    clear: function(){
+      out.textContent = '';
+    }
+  };
+
+  var ALIASES = {
+    'ls projects': 'projects',
+    'ls links': 'links',
+    'cat readme': 'about'
+  };
+
+  function run(raw){
+    var trimmed = raw.trim();
+    echoPrompt(raw);
+    if(!trimmed){ scrollOut(); return; }
+    history.push(raw);
+    histIdx = history.length;
+    var lower = trimmed.toLowerCase();
+    var cmdRaw = trimmed.split(/\s+/)[0];
+    var cmd = cmdRaw.toLowerCase();
+    var args = trimmed.split(/\s+/).slice(1);
+    var key = ALIASES[lower] || cmd;
+    var fn = COMMANDS[key];
+    if(fn){
+      fn(args, trimmed);
+    }else{
+      line('out-err', 'bash: ' + cmdRaw + ': command not found');
+      line('out-dim', '「help」で使えるコマンドの一覧を表示します。');
+    }
+    scrollOut();
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var v = input.value;
+    input.value = '';
+    run(v);
+  });
+
+  input.addEventListener('keydown', function(ev){
+    if(ev.key === 'ArrowUp'){
+      ev.preventDefault();
+      if(histIdx > 0){
+        if(histIdx === history.length) draft = input.value;
+        histIdx--;
+        input.value = history[histIdx] || '';
+      }
+    }else if(ev.key === 'ArrowDown'){
+      ev.preventDefault();
+      if(histIdx < history.length - 1){
+        histIdx++;
+        input.value = history[histIdx] || '';
+      }else if(histIdx === history.length - 1){
+        histIdx = history.length;
+        input.value = draft;
+      }
+    }else if(ev.key === 'Tab'){
+      var v = input.value.toLowerCase();
+      if(!v || v.indexOf(' ') !== -1) return;
+      var names = Object.keys(COMMANDS).concat(['ls projects', 'ls links', 'cat readme']);
+      var matches = names.filter(function(n){ return n.indexOf(v) === 0 && n !== v; });
+      if(matches.length === 1){
+        ev.preventDefault();
+        input.value = matches[0];
+      }
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-cmd]'), function(btn){
+    btn.addEventListener('click', function(){
+      run(btn.getAttribute('data-cmd'));
+    });
+  });
+
+  /* 初期メッセージ（出力が空のときの案内） */
+  line('out-dim', 'tikurin.dev のターミナルへようこそ。「help」と入力するか、下のボタンからコマンドを実行できます。');
+})();
+</script>
+</body>
+</html>

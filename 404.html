@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ページが見つかりません｜tikurin.dev</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#300a24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23300a24'/%3E%3Ctext x='3' y='22' font-size='18' font-family='monospace' font-weight='bold' fill='%238ae234'%3E%3E_%3C/text%3E%3C/svg%3E">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('tikurin-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#220a1c;--surface:#300a24;--surface-2:#3d1230;--border:#5e2750;--border-strong:#9c5c8e;
+  --text:#eeeeec;--muted:#c0b2bc;--green:#8ae234;--blue:#729fcf;--link:#fcaf3e;--focus:#8ae234;
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --font-sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f1f4;--surface:#ffffff;--surface-2:#f3e9ef;--border:#dcc9d6;--border-strong:#a06f92;
+  --text:#2c001e;--muted:#6d5a66;--green:#3f7a06;--blue:#2f5496;--link:#8a4a00;--focus:#3f7a06;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-sans);font-size:1rem;line-height:1.8;
+}
+.term{width:100%;max-width:640px;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden;background:var(--surface)}
+.term-bar{
+  display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;
+  border-bottom:1px solid var(--border);background:var(--surface-2);
+  font-family:var(--font-mono);font-size:.78rem;color:var(--muted);
+}
+.term-bar .dots{display:inline-flex;gap:6px}
+.term-bar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-bar .dots i:nth-child(1){background:#e95420}
+.term-bar .dots i:nth-child(2){background:#fcaf3e}
+.term-bar .dots i:nth-child(3){background:#8ae234}
+.term-body{padding:1.25rem}
+.cmd{margin:0 0 .9rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
+.ps1{color:var(--green);font-weight:700}
+.ps1p{color:var(--blue);font-weight:700}
+.out{margin:0 0 .9rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
+.err{color:#ff8a5c}
+:root[data-theme="light"] .err{color:#b3261e}
+p.msg{margin:0 0 1.2rem}
+h1.msg-h{margin:0 0 .5rem;font-size:1.2rem;line-height:1.5}
+a.btn{
+  display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;
+  border:1px solid var(--border-strong);border-radius:6px;
+  background:var(--surface-2);color:var(--text);
+  font-size:.92rem;font-weight:700;text-decoration:none;
+}
+a.btn:hover{border-color:var(--link);background:var(--surface)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<main class="term">
+  <div class="term-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>visitor@tikurin.dev: ~</span>
+  </div>
+  <div class="term-body">
+    <p class="cmd"><span class="ps1">visitor@tikurin.dev</span>:<span class="ps1p">~</span>$ cd ./page-not-found</p>
+    <p class="out err">bash: cd: ./page-not-found: No such file or directory</p>
+    <h1 class="msg-h">ページが見つかりません（404）</h1>
+    <p class="msg">お探しのページは見つかりませんでした。URLが変わったか、ページが移動した可能性があります。</p>
+    <a class="btn" href="/">トップページへ戻る</a>
+  </div>
+</main>
+</body>
+</html>
