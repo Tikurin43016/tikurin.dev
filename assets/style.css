@@ -1,0 +1,310 @@
+/* tikurin.dev — 時刻表用紙を下敷きにした1枚構成。JavaScriptは使わない。 */
+
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  src: url("/assets/fonts/zenkaku-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  src: url("/assets/fonts/zenkaku-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  src: url("/assets/fonts/zenkaku-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/plexmono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #f6f2e9;
+  --ink: #191512;
+  --dim: #6b6459;
+  --accent: #e24b00;
+  --seal-ink: #ffffff;
+  --hairline: rgba(25, 21, 18, 0.16);
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17140f;
+    --ink: #efe8da;
+    --dim: #a69c8b;
+    --accent: #ff6b33;
+    --seal-ink: #17140f;
+    --hairline: rgba(239, 232, 218, 0.2);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    color: #17140f;
+  }
+}
+
+.sheet {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1.25rem, 5vw, 2rem) 3rem;
+}
+
+/* 刷り見出し（紙面のタイトル部） */
+header {
+  padding-top: clamp(2rem, 7vw, 4.5rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  border-bottom: 3px solid var(--ink);
+}
+
+.site-label {
+  margin: 0 0 1.25rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.4rem, 12vw, 6.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.seal {
+  position: relative;
+  display: inline-block;
+  width: 2.1em;
+  height: 2.1em;
+  margin-left: 0.7em;
+  font-size: 0.2em;
+  background: var(--accent);
+  border-radius: 0.3em;
+}
+
+.seal::before {
+  content: "T";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--seal-ink);
+}
+
+.handle {
+  margin: 1rem 0 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.lead {
+  margin: 1.75rem 0 0;
+  max-width: 34em;
+  font-size: 1.02rem;
+}
+
+/* 縦の小見出しと本文の2段組 */
+section {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  column-gap: 1.75rem;
+  padding-block: clamp(2rem, 5vw, 2.75rem);
+}
+
+section + section {
+  border-top: 2px solid var(--ink);
+}
+
+h2 {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.section-body {
+  min-width: 0;
+}
+
+h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.meta {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+.desc {
+  margin: 0.9rem 0 0;
+  max-width: 34em;
+}
+
+/* 時刻表の行。行全体がリンク。 */
+.rows {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.85rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.row-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.row-value {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+  text-align: right;
+}
+
+.row:hover,
+.row:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+}
+
+footer a {
+  font-family: var(--mono);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+footer {
+  padding: 1.75rem 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+footer p {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+footer a {
+  color: var(--ink);
+}
+
+.copyright {
+  margin-top: 1.25rem;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 43.99rem) {
+  section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  h2 {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.3em;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 33.99rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.2rem;
+    padding: 0.8rem 0.25rem;
+  }
+
+  .row-value {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
