@@ -1,0 +1,249 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f7f2e9;
+  --ink: #26201a;
+  --soft: #6f6253;
+  --accent: #a63d2f;
+  --accent-ghost: rgba(166, 61, 47, 0.07);
+  --accent-select: rgba(166, 61, 47, 0.22);
+  --rule: #e0d5c0;
+  --stamp-bg: #a63d2f;
+  --stamp-ink: #ffffff;
+  --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --serif: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", "MS PMincho", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1712;
+    --ink: #ece3d2;
+    --soft: #a99c87;
+    --accent: #e0997f;
+    --accent-ghost: rgba(224, 153, 127, 0.12);
+    --accent-select: rgba(224, 153, 127, 0.32);
+    --rule: #3a3128;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+::selection {
+  background: var(--accent-select);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem clamp(2rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 56rem) {
+  .page {
+    grid-template-columns: minmax(15rem, 19rem) 1fr;
+    align-items: start;
+  }
+
+  .identity {
+    position: sticky;
+    top: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .footer {
+    grid-column: 1 / -1;
+  }
+}
+
+.stamp {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.3em 0.65em 0.35em;
+  background: var(--stamp-bg);
+  color: var(--stamp-ink);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  border-radius: 3px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.handle {
+  margin: 0.4rem 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.lead {
+  margin: 1.5rem 0 0;
+  max-width: 24em;
+}
+
+.content {
+  min-width: 0;
+}
+
+.section + .section {
+  margin-top: 3.25rem;
+}
+
+h2 {
+  margin: 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.works,
+.accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3rem 2rem;
+  padding: 1.15rem 0 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .work {
+    grid-template-columns: minmax(9rem, 11rem) 1fr;
+  }
+}
+
+.work-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.work-note {
+  color: var(--soft);
+  font-size: 0.8em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.work-body {
+  min-width: 0;
+}
+
+.work-body p {
+  margin: 0;
+}
+
+.work-body p + p {
+  margin-top: 0.45rem;
+}
+
+.work-meta {
+  color: var(--soft);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 -0.5rem;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.account-name {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.account-handle {
+  color: var(--soft);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.account:hover {
+  background: var(--accent-ghost);
+}
+
+.account:hover .account-name {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .account {
+    transition: background-color 120ms ease;
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.footer p {
+  margin: 0;
+}
