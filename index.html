@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tikurin｜時刻表と静的なWebページ</title>
+<meta name="description" content="tikurinの個人サイトです。小山駅東口と小山高専を結ぶおーバスの時刻表「NITOCバスナビ」を公開しています。">
+<link rel="canonical" href="https://tikurin.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tikurin">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="tikurin｜時刻表と静的なWebページ">
+<meta property="og:description" content="tikurinの個人サイトです。小山駅東口と小山高専を結ぶおーバスの時刻表「NITOCバスナビ」を公開しています。">
+<meta property="og:url" content="https://tikurin.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/">tikurin</a>
+    <nav class="site-nav" aria-label="サイト内の目次">
+      <a href="#work">作品</a>
+      <a href="#method">作り方</a>
+      <a href="#record">記録</a>
+      <a href="#contact">連絡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <h1 class="hero__name">tikurin</h1>
+      <div class="hero__lead">
+        <p>時刻表、印刷物、小さな画面。</p>
+        <p>手元で使う道具を、静的なWebページで作っています。</p>
+      </div>
+      <ul class="hero__links">
+        <li><a href="https://github.com/Tikurin43016" rel="me">GitHub</a></li>
+        <li><a href="https://x.com/tikurin43016" rel="me">X</a></li>
+        <li><a href="https://www.instagram.com/tikurin43016/" rel="me">Instagram</a></li>
+      </ul>
+    </div>
+
+    <section class="section" id="work">
+      <h2 class="section__title">作品</h2>
+      <div class="section__body">
+        <article>
+          <h3 class="work__title"><a href="/works/nitocbus/">NITOCバスナビ</a></h3>
+          <p class="work__lead">小山駅東口と小山高専を結ぶ、小山市のコミュニティバス「おーバス」の時刻表です。小山市公式の時刻表を出典にした非公式の表で、2026年10月1日の改正に対応しています。行きと帰り、印刷用のPDF、時計の画面を1か所にまとめました。</p>
+
+          <ul class="routes">
+            <li>
+              <span class="routes__no"><span class="visually-hidden">路線番号</span>3</span>
+              <span class="routes__name">高岳線<span class="visually-hidden">、</span><small>毎日</small></span>
+              <span class="routes__path">小山駅東口 → 小山高専入口（徒歩6分） → 高専正門</span>
+              <span class="routes__count">28便</span>
+            </li>
+            <li>
+              <span class="routes__no"><span class="visually-hidden">路線番号</span>4</span>
+              <span class="routes__name">城東中久喜線<span class="visually-hidden">、</span><small>毎日＋平日1便</small></span>
+              <span class="routes__path">小山駅東口 → 高専正門</span>
+              <span class="routes__count">17便</span>
+            </li>
+            <li>
+              <span class="routes__no"><span class="visually-hidden">路線番号</span>16</span>
+              <span class="routes__name">桑東部絹路線<span class="visually-hidden">、</span><small>月〜金・祝日</small></span>
+              <span class="routes__path">小山駅東口 → 高専正門／中久喜二丁目（徒歩9分）</span>
+              <span class="routes__count">7便</span>
+            </li>
+          </ul>
+          <p class="routes__note">便数は小山駅東口を出る便の数です。桑東部絹路線は12月29日から1月3日まで運休します。時刻は2026年10月1日改正の表によります。</p>
+
+          <div class="actions">
+            <a href="https://nitocbus.pages.dev/">公開サイト</a>
+            <a href="/works/nitocbus/">制作の詳細</a>
+          </div>
+          <p class="work__aside">試作や小さなスクリプトは <a href="https://github.com/Tikurin43016">GitHub</a> に置いています。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <h2 class="section__title">作り方</h2>
+      <div class="section__body">
+        <p class="section__lead">作るときに先に決めていることが3つあります。</p>
+        <ol class="rules">
+          <li>
+            <h3>出典と「非公式」を先に書く</h3>
+            <p>時刻表で最初に知りたいのは、いつの改正の表か、公式の表かということです。だから全ページの上に路線名と改正日、下に小山市公式への出典と「非公式」を置いています。</p>
+          </li>
+          <li>
+            <h3>JavaScriptが無くても読めるようにする</h3>
+            <p>便の時刻はHTMLに書き出し、JSONの読み込みに失敗しても表示が消えないようにしました。JavaScriptを切った環境でも、印刷した紙でも、同じ便が読めます。</p>
+          </li>
+          <li>
+            <h3>小さい画面から決める</h3>
+            <p>時計の丸い画面（幅200〜440px）で次の便が読めることを先に決め、それから広い画面を整えます。幅320pxで横にはみ出さないかは、ページごとに確かめます。</p>
+          </li>
+        </ol>
+
+        <aside class="colophon">
+          <h3>このサイト</h3>
+          <p>HTMLとCSSだけで作り、JavaScriptは置いていません。外部のフォント、解析タグ、Cookieもありません。幅320pxと文字サイズ200%を基準に組み、印刷すると白黒で読めるようにしています。</p>
+          <p>2026年12月に、Ubuntuのターミナル風だった準備中ページから作り直しました。ソースは <a href="https://github.com/Tikurin43016/tikurin.dev">GitHub</a> にあります。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="record">
+      <h2 class="section__title">記録</h2>
+      <div class="section__body">
+        <ol class="log">
+          <li>
+            <time datetime="2022-05">2022.05</time>
+            <p>Unity（C#）でFPSの試作を作り、WebGL向けにビルド。</p>
+          </li>
+          <li>
+            <time datetime="2026-09">2026.09</time>
+            <p>「NITOCバスナビ」の開発を始め、発車標（次の5便）を追加。</p>
+          </li>
+          <li>
+            <time datetime="2026-10">2026.10</time>
+            <p>おーバスの改正（10月1日）に合わせて時刻表を更新。時計用の画面を追加し、nitocbus.pages.dev へ移す。</p>
+          </li>
+          <li>
+            <time datetime="2026-11">2026.11</time>
+            <p>画面を作り直し、現在の時間帯を強調。過ぎた便は薄く表示。</p>
+          </li>
+          <li>
+            <time datetime="2026-12">2026.12</time>
+            <p>tikurin.dev を作り直す。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section__title">連絡</h2>
+      <div class="section__body">
+        <p class="section__lead">連絡先は次のとおりです。</p>
+        <ul class="links">
+          <li><a href="https://github.com/Tikurin43016" rel="me"><span class="links__label">GitHub</span><span class="links__meta">github.com/Tikurin43016</span></a></li>
+          <li><a href="https://x.com/tikurin43016" rel="me"><span class="links__label">X</span><span class="links__meta">@tikurin43016</span></a></li>
+          <li><a href="https://www.instagram.com/tikurin43016/" rel="me"><span class="links__label">Instagram</span><span class="links__meta">@tikurin43016</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 tikurin</p>
+    <p>最終更新 <time datetime="2026-12-21">2026年12月21日</time></p>
+    <p><a href="#top">先頭へ ↑</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="tikurin">
+  <g fill="none" stroke="#a83a3a" stroke-width="2.5">
+    <path d="M4 16h24" stroke-linecap="round"/>
+    <circle cx="16" cy="16" r="6.5"/>
+  </g>
+</svg>
