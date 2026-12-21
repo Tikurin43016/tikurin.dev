@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITOCバスナビ｜tikurin</title>
+<meta name="description" content="小山駅東口と小山高専を結ぶおーバス3路線の時刻表「NITOCバスナビ」の制作記録。1つのJSONからHTMLとPDFを生成し、JavaScriptが無くても読めるようにしています。">
+<link rel="canonical" href="https://tikurin.dev/works/nitocbus/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tikurin">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="NITOCバスナビ｜tikurin">
+<meta property="og:description" content="小山駅東口と小山高専を結ぶおーバス3路線の時刻表の制作記録。1つのJSONからHTMLとPDFを生成しています。">
+<meta property="og:url" content="https://tikurin.dev/works/nitocbus/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/">tikurin</a>
+    <nav class="site-nav" aria-label="サイト内の目次">
+      <a href="/#work">作品</a>
+      <a href="/#method">作り方</a>
+      <a href="/#record">記録</a>
+      <a href="/#contact">連絡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在位置">
+      <a href="/">tikurin</a><span aria-hidden="true">/</span>NITOCバスナビ
+    </nav>
+
+    <article class="case">
+      <h1 class="case__title">NITOCバスナビ</h1>
+      <p class="case__lead">小山駅東口と小山高専を結ぶ、おーバス3路線の時刻表です。小山市公式の時刻表を出典とする非公式サイトで、2026年10月1日の改正に対応しています。行きと帰り、印刷用のPDF、時計の画面を同じ時刻データから作りました。</p>
+      <div class="actions">
+        <a href="https://nitocbus.pages.dev/">公開サイト</a>
+        <a href="https://github.com/Tikurin43016/obus-timetable">ソース</a>
+      </div>
+
+      <section class="section">
+        <h2 class="section__title">背景</h2>
+        <div class="section__body">
+          <div class="prose">
+            <p>公式の時刻表は路線ごとのPDFに分かれています。通学で使う3路線の行き帰りを1か所で見るには、複数の資料を行き来する必要がありました。</p>
+            <p>高岳線と桑東部絹路線は、高専側の停留所から門まで徒歩6分と9分かかります。停留所の時刻から徒歩分を引いて、何時に門を出ればよいかを計算する必要もありました。</p>
+            <p>印刷して鞄に入れる人と、時計で次の便だけ見たい人では、必要な画面が違います。同じ時刻データから、いくつかの見せ方を用意することにしました。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">作ったもの</h2>
+        <div class="section__body">
+          <dl class="parts">
+            <dt>トップ <small>nitocbus.pages.dev</small></dt>
+            <dd>行きと帰りの入口。路線名、改正日、非公式であることを表示しています。</dd>
+            <dt>時刻表 <small>行き・帰り</small></dt>
+            <dd>3路線を1ページにまとめました。便の時刻はHTMLに書き出し、JavaScriptが無くても読めます。</dd>
+            <dt>印刷用PDF <small>A4 1枚×2</small></dt>
+            <dd>往路と復路を1枚ずつ。QRコードから同じページを開けます。</dd>
+            <dt>発車標 <small>/departure/</small></dt>
+            <dd>現在時刻から次の5便を表示します。路線色、のりば、翌日の便も出します。</dd>
+            <dt>時計用 <small>/watch/</small></dt>
+            <dd>Galaxy Watchなどの丸い画面向けに、次の3便だけを表示します。</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">決めたこと</h2>
+        <div class="section__body">
+          <ol class="rules">
+            <li>
+              <h3>時刻の出典はJSON1つ</h3>
+              <p>時刻表のHTMLとPDFは、どちらも <code>obus_2026_kosen.json</code> から生成しています。手で直す場所を増やさず、HTMLとPDFの時刻がずれないようにするためです。生成したHTMLもコミットし、差分で確認できるようにしました。</p>
+            </li>
+            <li>
+              <h3>JavaScriptが無くても読める</h3>
+              <p>便の時刻はHTMLに書き出し、JSONの読み込みに失敗しても表示を消さないようにしました。検索エンジンのクローラーにも、JavaScriptを切った環境にも、同じ内容が読めます。</p>
+            </li>
+            <li>
+              <h3>帰りは「門を出る時刻」を先に出す</h3>
+              <p>高専正門からの出発目安は、停留所の公式時刻から徒歩分（小山高専入口6分、中久喜二丁目9分）を引いた参考値です。大きく出すのは目安の時刻で、実際の停留所時刻も併記し、公式の時刻ではないことを消さないようにしました。</p>
+            </li>
+            <li>
+              <h3>非公式と出典を全ページに</h3>
+              <p>小山市公式の3路線名と改正日を明記し、路線ごとの運行日（平日のみの便、12月29日から1月3日の運休）も表示しています。</p>
+            </li>
+            <li>
+              <h3>移行と配信もリポジトリで管理</h3>
+              <p>公開URLを nitocbus.pages.dev に移し、canonical、sitemap.xml、robots.txtを新URLに揃えました。旧URLの o-bus-kosen.pages.dev は転送のために残しています。セキュリティヘッダーは <code>_headers</code> に置いています。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">数字</h2>
+        <div class="section__body">
+          <dl class="facts">
+            <dt>制作</dt>
+            <dd>2026年</dd>
+            <dt>路線</dt>
+            <dd>3路線（高岳線・城東中久喜線・桑東部絹路線）</dd>
+            <dt>便数</dt>
+            <dd>行き52便、帰り51便（合計103便）</dd>
+            <dt>時刻</dt>
+            <dd>小山駅東口 06:15〜21:50／高専正門 05:52〜21:02（目安）</dd>
+            <dt>印刷用</dt>
+            <dd>A4 1枚×2、QRコード付き</dd>
+            <dt>改正</dt>
+            <dd>2026年10月1日</dd>
+            <dt>構成</dt>
+            <dd>HTML・CSS・JavaScript、Cloudflare Pages</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">リンク</h2>
+        <div class="section__body">
+          <ul class="links">
+            <li><a href="https://nitocbus.pages.dev/"><span class="links__label">公開サイト</span><span class="links__meta">nitocbus.pages.dev</span></a></li>
+            <li><a href="https://github.com/Tikurin43016/obus-timetable"><span class="links__label">ソース</span><span class="links__meta">github.com/Tikurin43016/obus-timetable</span></a></li>
+            <li><a href="https://nitocbus.pages.dev/departure/"><span class="links__label">発車標</span><span class="links__meta">/departure/</span></a></li>
+            <li><a href="https://nitocbus.pages.dev/watch/"><span class="links__label">時計用</span><span class="links__meta">/watch/</span></a></li>
+            <li><a href="https://nitocbus.pages.dev/obus_2026_kosen_s2k.pdf"><span class="links__label">PDF（行き）</span><span class="links__meta">/obus_2026_kosen_s2k.pdf</span></a></li>
+            <li><a href="https://nitocbus.pages.dev/obus_2026_kosen_k2s.pdf"><span class="links__label">PDF（帰り）</span><span class="links__meta">/obus_2026_kosen_k2s.pdf</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="back"><a href="/">← tikurin.dev に戻る</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 tikurin</p>
+    <p>最終更新 <time datetime="2026-12-21">2026年12月21日</time></p>
+    <p><a href="#top">先頭へ ↑</a></p>
+  </div>
+</footer>
+</body>
+</html>
